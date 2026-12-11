@@ -23,6 +23,7 @@ Działa lista przydzielonych tras i szczegóły przejazdu na danych przykładowy
 ## Dokumentacja
 
 - [Rola repozytorium w projekcie](docs/README.md)
+- [Środowisko i uruchomienie](docs/srodowisko.md) – stack, wymagane narzędzia, instrukcja krok po kroku
 - [Koncepcja aplikacji](docs/koncepcja.md) – architektura, działanie funkcji, plan prac
 - [Iteracje wdrażania](docs/iteracje.md) – kolejność prac i warunki ukończenia
 - [Luki w kontrakcie API](docs/luki-api.md) – uwagi dla zespołu backendu

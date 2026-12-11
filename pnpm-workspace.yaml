@@ -1,0 +1,8 @@
+# Płaski node_modules: krótsze ścieżki, bez których buildy natywne na Windowsie
+# przekraczają limit 260 znaków.
+nodeLinker: hoisted
+
+# Bez tego pnpm doinstalowuje opcjonalne biblioteki Expo Routera (reanimated,
+# worklets, gesture-handler). Nie używamy ich, a worklets nie buduje się na
+# Windowsie przez limit długości ścieżek.
+autoInstallPeers: false

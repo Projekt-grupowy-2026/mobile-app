@@ -1,18 +1,35 @@
-*.iml
-.gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
+# Zależności
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Katalogi natywne generowane przez `expo prebuild`
+/android
+/ios
+
+# Klucze i certyfikaty
+*.jks
+*.p8
+*.p12
+*.key
+*.pem
+*.mobileprovision
+
+# Konfiguracja lokalna
+.env*.local
 local.properties
+.idea/
+*.iml
+
+# Narzędzia
+*.tsbuildinfo
+.metro-health-check*
+npm-debug.*
+.DS_Store
 
 # Local Claude Code instructions (kept only on my machine)
 CLAUDE.md

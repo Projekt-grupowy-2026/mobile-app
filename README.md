@@ -9,6 +9,12 @@ Aplikacja mobilna systemu logistycznego – interfejs dla **kierowcy** realizuj�
 - Pobieranie lokalizacji GPS i prędkości z telefonu i przesyłanie ich do serwera.
 - Kontrola udostępniania danych przez kierowcę.
 
+Aplikacja korzysta z REST API backendu. Nie wystawia własnego API i nie łączy się bezpośrednio z aplikacją webową.
+
+## Stan prac
+
+Działa lista przydzielonych tras i szczegóły przejazdu na danych przykładowych oraz prototyp GPS: uprawnienia, odczyt pozycji i prędkości w tle, pojazd na mapie. Logowanie, komunikacja z backendem, kolejka offline i przebieg przejazdu są zaplanowane w [iteracjach](docs/iteracje.md).
+
 ## Powiązane repozytoria
 
 - [backend](https://github.com/Projekt-grupowy-2026/backend) – serwer i API, z którego korzysta aplikacja.
@@ -16,30 +22,71 @@ Aplikacja mobilna systemu logistycznego – interfejs dla **kierowcy** realizuj�
 
 ## Dokumentacja
 
-Szczegółowy opis roli repozytorium w projekcie znajduje się w katalogu [`docs/`](docs/).
+- [Rola repozytorium w projekcie](docs/README.md)
+- [Koncepcja aplikacji](docs/koncepcja.md) – architektura, działanie funkcji, plan prac
+- [Iteracje wdrażania](docs/iteracje.md) – kolejność prac i warunki ukończenia
+- [Luki w kontrakcie API](docs/luki-api.md) – uwagi dla zespołu backendu
 
 ## Stack technologiczny
 
-Aplikacja rozwijana jest w modelu hybrydowym, łączącym wydajność rozwiązań natywnych z elastycznością frameworków cross-platformowych.
+| Obszar | Technologia |
+|---|---|
+| Aplikacja | React Native 0.88, Expo SDK 58, TypeScript |
+| Platformy | Android 7.0+ (API 24); iOS możliwy później, niesprawdzony |
+| Nawigacja | Expo Router |
+| Pobieranie danych | TanStack Query |
+| Komunikacja | REST API z odświeżaniem przez odpytywanie, bez WebSocketów w MVP |
+| Baza lokalna | SQLite (`expo-sqlite`) – planowana |
+| Logowanie | Keycloak, OIDC z PKCE – planowane |
+| Mapa | MapLibre z podkładem OpenFreeMap |
+| Pakiety | pnpm |
 
-*   **Natywnie (Android):** Kotlin (Jetpack Compose) oraz Java (Android Studio).
-*   **Cross-platform:** React Native (wsparcie dla iOS oraz współdzielone moduły biznesowe).
-*   **Wspierane platformy:** Android (API 26+), iOS (14.0+).
-*   **Komunikacja:** REST API (Retrofit / Axios), WebSockets (do powiadomień o zmianach trasy w czasie rzeczywistym).
-*   **Baza danych:** Room / SQLite (do przechowywania danych w trybie offline).
+## Uruchomienie
+
+Wymagania: Node.js 24, pnpm 10, JDK 17 lub 21, Android SDK oraz telefon z włączonym debugowaniem USB albo emulator.
+
+1. Ustaw zmienne `ANDROID_HOME` (katalog Android SDK) i `JAVA_HOME` (JDK 17 lub 21, np. `jbr` z katalogu Android Studio).
+2. Zainstaluj zależności i uruchom aplikację:
+
+   ```sh
+   pnpm install
+   pnpm android
+   ```
+
+Pierwszy build trwa długo, bo pobiera narzędzia natywne Androida. Przy kolejnych zmianach w TypeScripcie wystarczy `pnpm start`.
+
+Aplikacja **nie działa w Expo Go**, ponieważ mapa zawiera kod natywny.
+
+| Polecenie | Działanie |
+|---|---|
+| `pnpm android` | buduje i uruchamia aplikację na Androidzie |
+| `pnpm start` | uruchamia serwer deweloperski dla zainstalowanej aplikacji |
+| `pnpm typecheck` | sprawdza typy; uruchamia się też w każdym pull requeście |
+| `pnpm api:types` | generuje typy API z kontraktu backendu |
+| `pnpm dlx expo-doctor` | sprawdza zgodność zależności i konfiguracji |
+
+Biblioteki Expo i natywne dodajemy przez `pnpm exec expo install <pakiet>`, które dobiera zgodną wersję. Katalogów `android/` i `ios/` nie edytujemy ani nie commitujemy: generuje je Expo na podstawie [`app.json`](app.json).
+
+## Dane i kontrakt API
+
+Do czasu podłączenia backendu trasy pochodzą z [`fake-driver-api.ts`](src/lib/api/fake-driver-api.ts). Pozostałe stany ekranów można obejrzeć, ustawiając zmienną w pliku `.env.local` i uruchamiając ponownie `pnpm start --clear`:
+
+| `EXPO_PUBLIC_FAKE_API` | Efekt |
+|---|---|
+| brak | trasa ze scenariusza A |
+| `empty` | pusta lista |
+| `error` | błąd pobierania |
+
+Pliku `src/lib/api/schema.d.ts` nie edytujemy ręcznie. Skrypt `api:types` w `package.json` wskazuje konkretny commit backendu. Po zmianie kontraktu aktualizujemy go i uruchamiamy `pnpm api:types`.
 
 ## Lokalizacja i praca w tle
 
-Aplikacja została zaprojektowana z myślą o niezawodnym śledzeniu floty w trudnych warunkach terenowych.
+- **Częstotliwość:** odczyt co 2 sekundy na potrzeby mapy, wysyłanie do backendu co **10 sekund** (planowane). Backend uznaje pozycję za aktualną przez 30 sekund.
+- **Praca w tle:** usługa pierwszoplanowa z powiadomieniem odczytuje GPS także przy zablokowanym ekranie. Uruchamia ją kierowca, dlatego nie potrzebujemy uprawnienia do lokalizacji w tle.
+- **Brak zasięgu (planowane):** pozycje i zdarzenia trafiają do kolejki w SQLite i są wysyłane w kolejności zapisu po odzyskaniu połączenia.
 
-*   **Częstotliwość wysyłania:** Lokalizacja GPS oraz aktualna prędkość są przesyłane do systemu co **30 sekund**.
-*   **Praca w tle:** Wykorzystanie **Foreground Service** z powiadomieniem pozwala na nieprzerwane zbieranie danych GPS, nawet gdy aplikacja nie jest na pierwszym planie lub urządzenie jest zablokowane.
-*   **Brak zasięgu (Offline Mode):** W przypadku utraty połączenia z siecią (np. w tunelach lub na terenach pozamiejskich), aplikacja buforuje współrzędne w lokalnej bazie danych. Po odzyskaniu dostępu do internetu, zgromadzone punkty są przesyłane zbiorczo do serwera z zachowaniem poprawnej chronologii.
+## Mapa i trasy
 
-## Biblioteka map
-
-Do wizualizacji trasy i nawigacji wykorzystujemy:
-
-*   **Google Maps SDK for Android/iOS:** Główny silnik renderujący mapy.
-*   **react-native-maps:** Komponent integrujący mapy w części cross-platformowej aplikacji.
-*   **Google Directions API:** Do wyznaczania i optymalizacji trasy przejazdu.
+- **Podkład:** OpenFreeMap, ten sam co we frontendzie. Nie wymaga klucza API. Adres stylu jest w [`map-style.ts`](src/features/map/map-style.ts).
+- **Przebieg trasy:** pochodzi z backendu. Aplikacja sama nie wyznacza tras. W MVP backend zakłada linie proste, a użycie OSRM jest [propozycją do decyzji](docs/koncepcja.md#osrm).
+- **Nawigacja głosowa:** poza zakresem, zapewni ją zewnętrzna aplikacja.

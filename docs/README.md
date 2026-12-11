@@ -66,8 +66,12 @@ Kierowca autobusu widzi kurs z listą przystanków oraz planowanymi godzinami pr
 - Obliczanie ETA, przechowywanie danych, uprawnienia → `backend`.
 - Planowanie tras i interfejs dyspozytora / klienta → `frontend`.
 
-## 6. Do ustalenia
+## 6. Ustalenia i sprawy otwarte
 
-- Stack technologiczny (natywnie / cross-platform) i wspierane platformy.
-- Częstotliwość wysyłania lokalizacji oraz praca w tle i przy braku zasięgu.
-- Biblioteka map.
+Stack, częstotliwość wysyłania lokalizacji, praca w tle i mapa są opisane w [README](../README.md) oraz w [koncepcji](koncepcja.md).
+
+Otwarte pozostają:
+
+- [luki w kontrakcie API](luki-api.md), z których dwie blokują realizację przejazdu,
+- wyznaczanie tras po drogach (OSRM) po stronie backendu,
+- wsparcie iOS.

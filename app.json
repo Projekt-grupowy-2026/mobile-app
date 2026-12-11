@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "Logistyka – kierowca",
+    "slug": "mobile-app",
+    "version": "0.1.0",
+    "scheme": "logistics-mobile",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "ios": {
+      "bundleIdentifier": "pl.projektgrupowy.logistics.driver"
+    },
+    "android": {
+      "package": "pl.projektgrupowy.logistics.driver",
+      "allowBackup": false,
+      "permissions": [
+        "android.permission.POST_NOTIFICATIONS"
+      ],
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Lokalizacja jest udostępniana dyspozytorowi w trakcie przejazdu.",
+          "isIosBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
+        }
+      ],
+      "@maplibre/maplibre-react-native",
+      "./plugins/with-short-object-paths",
+      "expo-router"
+    ]
+  }
+}

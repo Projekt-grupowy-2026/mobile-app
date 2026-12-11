@@ -24,9 +24,10 @@ Repozytorium zawiera prototyp w React Native, który zastąpił prototyp w Kotli
 - odczyt pozycji i prędkości w usłudze pierwszoplanowej, niezależnie od ekranu,
 - mapa z pozycją pojazdu i kamerą podążającą za nim,
 - lista tras i szczegóły przejazdu na danych przykładowych,
-- CI ze sprawdzaniem typów.
+- baza SQLite z pobranymi trasami, dostępnymi bez zasięgu,
+- CI ze sprawdzaniem typów i testami.
 
-Brakuje logowania, komunikacji z backendem, trwałej kolejki, obsługi postojów i testów automatycznych.
+Brakuje logowania, komunikacji z backendem, wysyłania kolejki i obsługi postojów.
 
 ## 3. Miejsce w systemie
 
@@ -165,11 +166,11 @@ Zasady są takie jak we [frontendzie](https://github.com/Projekt-grupowy-2026/fr
 | Lokalizacja w tle | `expo-location`, `expo-task-manager` | jest |
 | Mapa | `@maplibre/maplibre-react-native` | jest |
 | Nawigacja | Expo Router | jest |
-| Baza lokalna | `expo-sqlite` | etap 2–3 |
+| Baza lokalna | `expo-sqlite` | jest |
 | Pobieranie danych | `fetch` i TanStack Query | TanStack Query jest, `fetch` w etapie 4 |
 | Typy API | `openapi-typescript` | jest |
 | Logowanie | `expo-auth-session` (PKCE), `expo-secure-store` | etap 4 |
-| Testy | Jest z `jest-expo`, Testing Library | etap 4 |
+| Testy | Jest z `jest-expo`, Testing Library | Jest dodany, Testing Library w etapie 4 |
 
 ## 7. Działanie kluczowych funkcji
 

@@ -45,9 +45,10 @@ Iteracje 1–5 nie czekają na endpointy backendu. Iteracje 4 i 5 mogą robić r
 
 **Gałąź:** `feature/local-database`
 
-- [ ] `expo-sqlite` z wersjonowanymi migracjami w `src/lib/db/`.
-- [ ] Tabele `trip`, `trip_step` i `outbox`.
-- [ ] Pobrane trasy zapisują się w bazie, a ekrany czytają z niej.
+- [x] `expo-sqlite` z wersjonowanymi migracjami w `src/lib/db/`.
+- [x] Tabele `trip`, `trip_step` i `outbox`.
+- [x] Pobrane trasy zapisują się w bazie, a ekrany czytają z niej.
+- [x] Jest i testy bazy w CI, przeniesione z iteracji 3.
 
 **Gotowe, gdy:** po włączeniu trybu samolotowego i restarcie aplikacji trasa nadal jest widoczna.
 
@@ -58,7 +59,7 @@ Iteracje 1–5 nie czekają na endpointy backendu. Iteracje 4 i 5 mogą robić r
 - [ ] Reguły stanu jako czyste funkcje w `src/features/trip/trip-progress.ts`.
 - [ ] Jeden główny przycisk: rozpocznij trasę, rozpocznij postój, zakończ postój, zakończ trasę.
 - [ ] Wyróżnienie bieżącego etapu i potwierdzenie przed zakończeniem trasy.
-- [ ] Jest i testy wszystkich przejść, także niedozwolonych. Testy dołączamy do CI.
+- [ ] Testy wszystkich przejść, także niedozwolonych.
 
 **Gotowe, gdy:** scenariusz A da się przejść od początku do końca na danych przykładowych, a restart w połowie nie gubi stanu.
 

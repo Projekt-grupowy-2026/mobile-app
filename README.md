@@ -13,7 +13,7 @@ Aplikacja korzysta z REST API backendu. Nie wystawia własnego API i nie łączy
 
 ## Stan prac
 
-Działa lista przydzielonych tras i szczegóły przejazdu na danych przykładowych oraz prototyp GPS: uprawnienia, odczyt pozycji i prędkości w tle, pojazd na mapie. Logowanie, komunikacja z backendem, kolejka offline i przebieg przejazdu są zaplanowane w [iteracjach](docs/iteracje.md).
+Działa lista przydzielonych tras i szczegóły przejazdu na danych przykładowych, zapisywane w telefonie i dostępne bez zasięgu, oraz prototyp GPS: uprawnienia, odczyt pozycji i prędkości w tle, pojazd na mapie. Logowanie, komunikacja z backendem, kolejka offline i przebieg przejazdu są zaplanowane w [iteracjach](docs/iteracje.md).
 
 ## Powiązane repozytoria
 
@@ -37,7 +37,8 @@ Działa lista przydzielonych tras i szczegóły przejazdu na danych przykładowy
 | Nawigacja | Expo Router |
 | Pobieranie danych | TanStack Query |
 | Komunikacja | REST API z odświeżaniem przez odpytywanie, bez WebSocketów w MVP |
-| Baza lokalna | SQLite (`expo-sqlite`) – planowana |
+| Baza lokalna | SQLite (`expo-sqlite`) |
+| Testy | Jest |
 | Logowanie | Keycloak, OIDC z PKCE – planowane |
 | Mapa | MapLibre z podkładem OpenFreeMap |
 | Pakiety | pnpm |
@@ -63,6 +64,7 @@ Aplikacja **nie działa w Expo Go**, ponieważ mapa zawiera kod natywny.
 | `pnpm android` | buduje i uruchamia aplikację na Androidzie |
 | `pnpm start` | uruchamia serwer deweloperski dla zainstalowanej aplikacji |
 | `pnpm typecheck` | sprawdza typy; uruchamia się też w każdym pull requeście |
+| `pnpm test` | uruchamia testy; działają też w każdym pull requeście |
 | `pnpm api:types` | generuje typy API z kontraktu backendu |
 | `pnpm dlx expo-doctor` | sprawdza zgodność zależności i konfiguracji |
 
@@ -76,7 +78,9 @@ Do czasu podłączenia backendu trasy pochodzą z [`fake-driver-api.ts`](src/lib
 |---|---|
 | brak | trasa ze scenariusza A |
 | `empty` | pusta lista |
-| `error` | błąd pobierania |
+| `error` | błąd pobierania; widać trasy zapisane wcześniej w telefonie |
+
+Pobrane trasy trafiają do bazy SQLite, a ekrany czytają z niej. Zmianę struktury bazy dodajemy jako nową migrację na końcu listy w [`migrations.ts`](src/lib/db/migrations.ts).
 
 Pliku `src/lib/api/schema.d.ts` nie edytujemy ręcznie. Skrypt `api:types` w `package.json` wskazuje konkretny commit backendu. Po zmianie kontraktu aktualizujemy go i uruchamiamy `pnpm api:types`.
 

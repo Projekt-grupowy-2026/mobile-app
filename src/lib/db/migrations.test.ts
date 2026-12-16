@@ -17,7 +17,7 @@ describe('migrate', () => {
   it('tworzy tabele w pustej bazie i zapisuje wersję', () => {
     const db = openTestDatabase();
     migrate(db);
-    expect(tables(db)).toEqual(['outbox', 'trip', 'trip_step']);
+    expect(tables(db)).toEqual(['outbox', 'trip', 'trip_progress', 'trip_step']);
     expect(version(db)).toBe(MIGRATIONS.length);
   });
 

@@ -47,6 +47,16 @@ export const MIGRATIONS: readonly string[] = [
     CHECK ((type = 'LOCATION') = (latitude IS NOT NULL AND longitude IS NOT NULL))
   );
   `,
+  // Postęp przejazdu zapisany na telefonie. Bez klucza obcego do trip, żeby
+  // przetrwał ponowne pobranie tras.
+  `
+  CREATE TABLE trip_progress (
+    trip_id TEXT PRIMARY KEY NOT NULL,
+    status TEXT NOT NULL CHECK (status IN ('IN_PROGRESS', 'COMPLETED')),
+    step_id TEXT,
+    CHECK ((status = 'IN_PROGRESS') = (step_id IS NOT NULL))
+  );
+  `,
 ];
 
 /** Każda migracja wykonuje się w całości albo wcale, razem ze zmianą numeru wersji. */

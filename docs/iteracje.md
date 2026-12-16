@@ -56,10 +56,10 @@ Iteracje 1–5 nie czekają na endpointy backendu. Iteracje 4 i 5 mogą robić r
 
 **Gałąź:** `feature/trip-progress`
 
-- [ ] Reguły stanu jako czyste funkcje w `src/features/trip/trip-progress.ts`.
-- [ ] Jeden główny przycisk: rozpocznij trasę, rozpocznij postój, zakończ postój, zakończ trasę.
-- [ ] Wyróżnienie bieżącego etapu i potwierdzenie przed zakończeniem trasy.
-- [ ] Testy wszystkich przejść, także niedozwolonych.
+- [x] Reguły stanu jako czyste funkcje w `src/features/trip/trip-progress.ts`.
+- [x] Jeden główny przycisk: rozpocznij trasę, rozpocznij postój, zakończ postój, zakończ trasę.
+- [x] Wyróżnienie bieżącego etapu i potwierdzenie przed zakończeniem trasy.
+- [x] Testy wszystkich przejść, także niedozwolonych.
 
 **Gotowe, gdy:** scenariusz A da się przejść od początku do końca na danych przykładowych, a restart w połowie nie gubi stanu.
 

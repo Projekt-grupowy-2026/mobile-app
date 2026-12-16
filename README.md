@@ -13,7 +13,7 @@ Aplikacja korzysta z REST API backendu. Nie wystawia własnego API i nie łączy
 
 ## Stan prac
 
-Działa lista przydzielonych tras i szczegóły przejazdu na danych przykładowych, zapisywane w telefonie i dostępne bez zasięgu, oraz prototyp GPS: uprawnienia, odczyt pozycji i prędkości w tle, pojazd na mapie. Logowanie, komunikacja z backendem, kolejka offline i przebieg przejazdu są zaplanowane w [iteracjach](docs/iteracje.md).
+Działa lista przydzielonych tras i szczegóły przejazdu na danych przykładowych, zapisywane w telefonie i dostępne bez zasięgu, przebieg przejazdu z postojami (zapisywany tylko w telefonie) oraz prototyp GPS: uprawnienia, odczyt pozycji i prędkości w tle, pojazd na mapie. Logowanie, komunikacja z backendem i kolejka offline są zaplanowane w [iteracjach](docs/iteracje.md).
 
 ## Powiązane repozytoria
 

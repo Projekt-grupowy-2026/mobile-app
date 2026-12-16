@@ -13,10 +13,12 @@ Wersje według stanu na 2026-12-11. Źródłem prawdy są [`package.json`](../pa
 | Pobieranie danych | TanStack Query | 5 |
 | Typy API | `openapi-typescript`, z kontraktu backendu | 7 |
 | Mapa | MapLibre React Native z podkładem OpenFreeMap | 11 |
+| Baza lokalna | `expo-sqlite` | 58 |
+| Testy | Jest, `jest-expo` | 30, 58 |
 | GPS w tle | `expo-location`, `expo-task-manager` | 58 |
-| CI | GitHub Actions: instalacja i sprawdzenie typów | – |
+| CI | GitHub Actions: instalacja, sprawdzenie typów i testy | – |
 
-Planowane: `expo-sqlite` (iteracja 2), Jest (iteracja 3), logowanie przez Keycloak (iteracja 5). Szczegóły są w [iteracjach](iteracje.md).
+Planowane: logowanie przez Keycloak (iteracja 5). Szczegóły są w [iteracjach](iteracje.md).
 
 ## Wymagane narzędzia
 
@@ -68,5 +70,6 @@ Ustaw zmienne i uruchom urządzenie (kroki 1 i 2), a następnie wykonaj `pnpm st
 | Objaw | Rozwiązanie |
 |---|---|
 | Build zgłasza brak katalogu biblioteki w `node_modules` | Usuń generowany katalog poleceniem `Remove-Item -Recurse -Force android` i ponów `pnpm android` |
+| `pnpm install` trwa bardzo długo albo kończy się błędem `ENOENT` w katalogu `…_tmp_…` | Zatrzymaj serwer `pnpm start` lub `pnpm android`, który blokuje pliki w `node_modules`, i ponów polecenie |
 | Build zgłasza nieobsługiwaną wersję Javy | Sprawdź, czy `JAVA_HOME` wskazuje JDK 17 lub 21 |
 | `Port 8081 is being used by another process` | Zamknij wcześniej uruchomiony serwer `pnpm start` |

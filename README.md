@@ -13,7 +13,7 @@ Aplikacja korzysta z REST API backendu. Nie wystawia własnego API i nie łączy
 
 ## Stan prac
 
-Działa lista przydzielonych tras i szczegóły przejazdu na danych przykładowych, zapisywane w telefonie i dostępne bez zasięgu, przebieg przejazdu z postojami (zapisywany tylko w telefonie) oraz prototyp GPS: uprawnienia, odczyt pozycji i prędkości w tle, pojazd na mapie. Logowanie, komunikacja z backendem i kolejka offline są zaplanowane w [iteracjach](docs/iteracje.md).
+Działa lista przydzielonych tras i szczegóły przejazdu na danych przykładowych, zapisywane w telefonie i dostępne bez zasięgu, przebieg przejazdu z postojami, kolejka zdarzeń wysyłana na razie do atrapy serwera oraz prototyp GPS: uprawnienia, odczyt pozycji i prędkości w tle, pojazd na mapie. Logowanie, i komunikacja z backendem są zaplanowane w [iteracjach](docs/iteracje.md).
 
 ## Powiązane repozytoria
 
@@ -88,7 +88,7 @@ Pliku `src/lib/api/schema.d.ts` nie edytujemy ręcznie. Skrypt `api:types` w `pa
 
 - **Częstotliwość:** odczyt co 2 sekundy na potrzeby mapy, wysyłanie do backendu co **10 sekund** (planowane). Backend uznaje pozycję za aktualną przez 30 sekund.
 - **Praca w tle:** usługa pierwszoplanowa z powiadomieniem odczytuje GPS także przy zablokowanym ekranie. Uruchamia ją kierowca, dlatego nie potrzebujemy uprawnienia do lokalizacji w tle.
-- **Brak zasięgu (planowane):** pozycje i zdarzenia trafiają do kolejki w SQLite i są wysyłane w kolejności zapisu po odzyskaniu połączenia.
+- **Brak zasięgu:** zdarzenia trafiają do kolejki w SQLite i są wysyłane w kolejności zapisu po odzyskaniu połączenia. Pozycje GPS dołączą do niej później (iteracja 7).
 
 ## Mapa i trasy
 

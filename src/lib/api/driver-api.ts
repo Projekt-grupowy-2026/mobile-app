@@ -40,6 +40,17 @@ export type AssignedTrip = AssignedRoute & {
   steps: TripStep[];
 };
 
+/** Zdarzenie lub próbka czekające w telefonie na wysłanie. */
+export type NewOutboxItem = { tripId: string; occurredAt: string } & (
+  | { type: 'TRIP_START' | 'TRIP_FINISH' }
+  | { type: 'STEP_START' | 'STEP_FINISH'; stepId: string }
+  | { type: 'LOCATION'; latitude: number; longitude: number; speedKmh: number | null }
+);
+
+export type OutboxItem = NewOutboxItem & { id: number };
+
 export interface DriverApi {
   listAssignedTrips(): Promise<AssignedTrip[]>;
+  /** Zwraca status HTTP albo `null`, gdy nie ma połączenia. */
+  sendOutboxItem(item: OutboxItem): Promise<number | null>;
 }

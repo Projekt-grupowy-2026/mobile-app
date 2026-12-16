@@ -67,11 +67,11 @@ Iteracje 1–5 nie czekają na endpointy backendu. Iteracje 4 i 5 mogą robić r
 
 **Gałąź:** `feature/outbox`
 
-- [ ] Zapis zdarzenia i zmiany stanu przejazdu w jednej transakcji.
-- [ ] `drainOutbox()` z zachowaniem kolejności i ponawianiem.
-- [ ] Wyzwalanie: nowy wpis, powrót sieci, otwarcie aplikacji.
-- [ ] Licznik niewysłanych wpisów na ekranie przejazdu.
-- [ ] Testy: brak sieci, `401`, `409` dla zdarzenia i dla próbki, dwa równoczesne wywołania.
+- [x] Zapis zdarzenia i zmiany stanu przejazdu w jednej transakcji.
+- [x] `drainOutbox()` z zachowaniem kolejności i ponawianiem.
+- [x] Wyzwalanie: nowy wpis, powrót sieci, otwarcie aplikacji.
+- [x] Licznik niewysłanych wpisów na ekranie przejazdu.
+- [x] Testy: brak sieci, `401`, `409` dla zdarzenia i dla próbki, dwa równoczesne wywołania.
 
 **Gotowe, gdy:** zdarzenia wykonane bez sieci wysyłają się po jej odzyskaniu, po kolei i bez braków.
 

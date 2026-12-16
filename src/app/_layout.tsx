@@ -2,11 +2,14 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { type ErrorBoundaryProps, Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
+import { useOutboxTriggers } from '../features/outbox/outbox-sync';
 import { ScreenMessage } from '../lib/screen-message';
 
 const queryClient = new QueryClient();
 
 export default function RootLayout() {
+  useOutboxTriggers();
+
   return (
     <QueryClientProvider client={queryClient}>
       <Stack screenOptions={{ contentStyle: { backgroundColor: '#f3f4f6' } }}>

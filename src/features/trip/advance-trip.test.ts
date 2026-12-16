@@ -39,3 +39,29 @@ it('nie zapisuje niczego dla nieznanego przejazdu', () => {
   advanceTrip(db, 'brak', 'START_TRIP');
   expect(db.getAllSync('SELECT * FROM trip_progress')).toEqual([]);
 });
+
+const events = () =>
+  db.getAllSync<{ type: string }>('SELECT type FROM outbox ORDER BY id').map((row) => row.type);
+
+it('dopisuje do kolejki zdarzenia w kolejności całego przejazdu', () => {
+  const actions = ['START_TRIP', 'START_STOP', 'FINISH_STOP', 'START_STOP', 'FINISH_STOP', 'FINISH_TRIP'] as const;
+  actions.forEach((action) => advanceTrip(db, sample.tripId, action));
+
+  const change = ['STEP_FINISH', 'STEP_START'];
+  expect(events()).toEqual([
+    'TRIP_START',
+    'STEP_START',
+    ...change,
+    ...change,
+    ...change,
+    ...change,
+    'STEP_FINISH',
+    'TRIP_FINISH',
+  ]);
+});
+
+it('gdy nie da się zapisać zdarzenia, nie zmienia też stanu', () => {
+  db.execSync("CREATE TRIGGER fail BEFORE INSERT ON outbox BEGIN SELECT RAISE(ABORT, 'x'); END");
+  expect(() => advanceTrip(db, sample.tripId, 'START_TRIP')).toThrow();
+  expect(read().status).toBe('PLANNED');
+});

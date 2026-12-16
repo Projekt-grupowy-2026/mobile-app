@@ -26,9 +26,10 @@ Repozytorium zawiera prototyp w React Native, który zastąpił prototyp w Kotli
 - lista tras i szczegóły przejazdu na danych przykładowych,
 - baza SQLite z pobranymi trasami, dostępnymi bez zasięgu,
 - przebieg przejazdu i postoje na jednym przycisku, z postępem zapisanym w telefonie,
+- trwała kolejka zdarzeń z ponawianiem, na razie wysyłana do atrapy serwera,
 - CI ze sprawdzaniem typów i testami.
 
-Brakuje logowania, komunikacji z backendem i wysyłania kolejki. Zdarzenia przejazdu nie są jeszcze wysyłane.
+Brakuje logowania i komunikacji z backendem. Zdarzenia przejazdu nie trafiają jeszcze na serwer.
 
 ## 3. Miejsce w systemie
 

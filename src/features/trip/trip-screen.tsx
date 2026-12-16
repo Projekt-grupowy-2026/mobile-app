@@ -4,6 +4,7 @@ import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, Text, View
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { StopType, TripStep } from '../../lib/api/driver-api';
+import { syncOutbox, useOutbox } from '../outbox/outbox-sync';
 import { getDatabase } from '../../lib/db/database';
 import { readTrips } from '../../lib/db/trip-repository';
 import { formatDateTime, formatDistance, formatDuration, formatTime } from '../../lib/format';
@@ -41,6 +42,7 @@ export function TripScreen({ tripId }: { tripId: string }) {
   const insets = useSafeAreaInsets();
   const { data: trip, isPending, refetch } = useAssignedTrip(tripId);
   const queryClient = useQueryClient();
+  const outbox = useOutbox();
   // Ref blokuje od razu, stan tylko wyszarza przycisk po odświeżeniu ekranu.
   const lock = useRef(false);
   const [locked, setLocked] = useState(false);
@@ -53,6 +55,7 @@ export function TripScreen({ tripId }: { tripId: string }) {
       const db = getDatabase();
       advanceTrip(db, tripId, action);
       queryClient.setQueryData(assignedTripsQuery.queryKey, readTrips(db));
+      void syncOutbox();
     } catch (error) {
       Alert.alert('Nie udało się zapisać', String(error));
     } finally {
@@ -113,6 +116,10 @@ export function TripScreen({ tripId }: { tripId: string }) {
         <Text style={styles.detail}>
           Start: {route.plannedStartAt ? formatDateTime(route.plannedStartAt) : 'nie ustalono'}
         </Text>
+        {outbox.pending > 0 && <Text style={styles.detail}>Niewysłane wpisy: {outbox.pending}</Text>}
+        {outbox.conflict && (
+          <Text style={styles.conflict}>Serwer odrzucił zdarzenie. Skontaktuj się z dyspozytorem.</Text>
+        )}
       </View>
 
       {steps.map((step) => (
@@ -182,6 +189,7 @@ function StepCard({ step, state, pointName }: StepCardProps) {
 
 const styles = StyleSheet.create({
   loader: { flex: 1 },
+  conflict: { fontSize: 16, color: '#b91c1c' },
   screen: { flex: 1 },
   footer: { paddingHorizontal: 16, paddingTop: 12, backgroundColor: '#ffffff' },
   button: {

@@ -15,6 +15,7 @@ Wersje według stanu na 2026-12-11. Źródłem prawdy są [`package.json`](../pa
 | Mapa | MapLibre React Native z podkładem OpenFreeMap | 11 |
 | Baza lokalna | `expo-sqlite` | 58 |
 | Testy | Jest, `jest-expo` | 30, 58 |
+| Stan sieci | `expo-network` | 58 |
 | GPS w tle | `expo-location`, `expo-task-manager` | 58 |
 | CI | GitHub Actions: instalacja, sprawdzenie typów i testy | – |
 

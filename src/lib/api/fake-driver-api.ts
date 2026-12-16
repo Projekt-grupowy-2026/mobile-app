@@ -119,6 +119,11 @@ function scenarioA(): AssignedTrip {
 
 /** Dane przykładowe do czasu podłączenia backendu (iteracja 6). */
 export const fakeDriverApi: DriverApi = {
+  async sendOutboxItem() {
+    await new Promise((resolve) => setTimeout(resolve, RESPONSE_DELAY_MS));
+    return process.env.EXPO_PUBLIC_FAKE_API === 'error' ? 500 : 204;
+  },
+
   async listAssignedTrips() {
     await new Promise((resolve) => setTimeout(resolve, RESPONSE_DELAY_MS));
 
